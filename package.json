@@ -1,0 +1,11 @@
+{
+  "name": "yournotify-shopify-app-bridge",
+  "version": "0.1.0",
+  "description": "Shopify app bridge helpers for Yournotify",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {".": "./src/index.js"},
+  "scripts": {"test": "node --input-type=module -e \"import { buildEmbedRedirect } from './src/index.js'; console.log(buildEmbedRedirect({ shop: 'x.myshopify.com', host: 'abc' }));\""},
+  "author": "Yournotify",
+  "license": "MIT"
+}
