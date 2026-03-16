@@ -4,8 +4,24 @@
   "description": "Shopify app bridge helpers for Yournotify",
   "type": "module",
   "main": "src/index.js",
-  "exports": {".": "./src/index.js"},
-  "scripts": {"test": "node --input-type=module -e \"import { buildEmbedRedirect } from './src/index.js'; console.log(buildEmbedRedirect({ shop: 'x.myshopify.com', host: 'abc' }));\""},
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "test": "node --input-type=module -e \"import { buildEmbedRedirect } from './src/index.js'; console.log(buildEmbedRedirect({ shop: 'x.myshopify.com', host: 'abc' }));\""
+  },
   "author": "Yournotify",
-  "license": "MIT"
+  "license": "MIT",
+  "homepage": "https://github.com/yournotify/yournotify-shopify-app-bridge",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yournotify/yournotify-shopify-app-bridge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yournotify/yournotify-shopify-app-bridge/issues"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ]
 }
