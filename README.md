@@ -45,7 +45,7 @@ await yournotify.createOrderEmail({
 
 await yournotify.createAbandonedCheckoutSMS({
 	name: 'Abandoned checkout',
-	sender: 'SHOP',
+	from: 'SHOP',
 	text: 'Complete your checkout',
 	telephone: '+2348100000000',
 });
