@@ -1,0 +1,20 @@
+{% if block.settings.public_key != blank and block.settings.placement_id != blank %}
+  <div class="yournotify-ad" {{ block.shopify_attributes }}
+    data-placement="{{ block.settings.placement_id | escape }}"
+    data-yn-ad='{"publicKey":{{ block.settings.public_key | json | escape }},"test":{% if request.design_mode or block.settings.test_mode %}true{% else %}false{% endif %},"persistViewer":{{ block.settings.persist_viewer | json }}}'></div>
+{% elsif request.design_mode %}
+  <div {{ block.shopify_attributes }}>Yournotify Ads: enter your publisher public key and placement ID.</div>
+{% endif %}
+{% schema %}
+{
+  "name": "Yournotify Ad",
+  "target": "section",
+  "javascript": "yournotify-ads.js",
+  "settings": [
+    {"type":"text","id":"public_key","label":"Publisher public key","info":"From your Yournotify publisher property. Never enter a private API key."},
+    {"type":"text","id":"placement_id","label":"Placement ID"},
+    {"type":"checkbox","id":"test_mode","label":"Test mode (no charges or earnings)","default":true},
+    {"type":"checkbox","id":"persist_viewer","label":"Remember anonymous visitors for frequency limits","info":"Enable only with the necessary consent.","default":false}
+  ]
+}
+{% endschema %}
