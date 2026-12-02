@@ -1,7 +1,9 @@
-{% if block.settings.public_key != blank and block.settings.placement_id != blank %}
+{% assign publisher_key = block.settings.public_key | strip %}
+{% assign publisher_prefix = publisher_key | slice: 0, 7 %}
+{% if publisher_prefix == 'yn_pub_' and publisher_key.size == 43 and block.settings.placement_id != blank %}
   <div class="yournotify-ad" {{ block.shopify_attributes }}
     data-placement="{{ block.settings.placement_id | escape }}"
-    data-yn-ad='{"publicKey":{{ block.settings.public_key | json | escape }},"test":{% if request.design_mode or block.settings.test_mode %}true{% else %}false{% endif %},"persistViewer":{{ block.settings.persist_viewer | json }}}'></div>
+    data-yn-ad='{"publicKey":{{ publisher_key | json | escape }},"test":{% if request.design_mode or block.settings.test_mode %}true{% else %}false{% endif %},"persistViewer":{{ block.settings.persist_viewer | json }}}'></div>
 {% elsif request.design_mode %}
   <div {{ block.shopify_attributes }}>Yournotify Ads: enter your publisher public key and placement ID.</div>
 {% endif %}
